@@ -367,7 +367,7 @@ Error messages start with `Error ' for easy detection by caller."
           `((:result . ,stop-reason) (:elapsed . ,elapsed))))))
     
     ;; Signal session completion to agent buffer
-    (efrit-agent-end-session (string= stop-reason "end_turn"))
+    (efrit-agent-end-session (member stop-reason '("end_turn" "session-complete")))
     
     ;; Archive progress buffer
     (efrit-progress-archive-buffer session-id)
