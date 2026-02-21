@@ -209,7 +209,7 @@ Returns the chat buffer for programmatic use."
       (set-marker efrit--conversation-marker (point-min))
 
       (efrit--display-message
-       (format "Efrit Chat Ready - Using model: %s" (or efrit-model (require 'efrit-config) efrit-default-model))
+       (format "Efrit Chat Ready - Using model: %s" (efrit--get-active-model))
        'assistant)
 
       (efrit--insert-prompt))
@@ -243,7 +243,7 @@ The previous session is saved before clearing if auto-save is enabled."
       (set-marker efrit--conversation-marker (point-min))
 
       (efrit--display-message
-       (format "Conversation cleared - Using model: %s" (or efrit-model (require 'efrit-config) efrit-default-model))
+       (format "Conversation cleared - Using model: %s" (efrit--get-active-model))
        'assistant)
 
       (efrit--insert-prompt)
